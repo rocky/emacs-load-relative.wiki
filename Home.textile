@@ -1,1 +1,8 @@
 Welcome to the emacs-load-relative wiki!
+
+To install, try running the install script from the
+github repository:
+
+n```console
+    $ bash < <( curl https://github.com/rocky/emacs-load-relative/raw/master/install-from-git.sh )
+```
