@@ -104,7 +104,9 @@ There are current schools of programming that suggest one writes tests or behavi
 
 I don't strictly follow this, but I do believe testing is very important. Many of the test frameworks around are modeled off of one for Java called Junit. 
 
-I looked around for test frameworks for Emacs. The first one I used is called elk-test. Then I found necromancy's test-unit which he apparently doesn't work on. And pointed me to elr. 
+I looked around for test frameworks for Emacs. http://www.emacswiki.org/emacs/UnitTesting has a list of them.
+
+The first one I used is called [elk-test](http://nschum.ed/src/emacs/elk-test/). Then I found necromancy's test-unit which he apparently doesn't work on, and pointed me to elr which has now is part of Emacs See http://www.emacswiki.org/emacs/ErtTestLibrary .
 
 Coming back to the requirements again, I need to be able to test each module either interactively or in batch. 
 
