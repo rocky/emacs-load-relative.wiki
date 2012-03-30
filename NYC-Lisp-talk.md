@@ -49,6 +49,12 @@ versus:
 
     #include <stdio.h>
 
+which could legally be written as 
+
+    #include </usr/include/stdio.h>
+
+but in practice is never written that way; it woudl be frowned on if it were. 
+
 The first #include instructs a compiler in the filesystem (relative to where you are now if the path isn't absolute) while the second says to consider an "include" path. Semantically the first is used for
 referring within a project while the latter is when referring to
 headers outside the project. What's true for headers in C, is also true for modules in Ruby greater than 1.9 and greater. There is something called `require` and `require_relative` which works like the two kinds of `#includes` above. 
