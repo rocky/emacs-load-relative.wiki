@@ -230,5 +230,7 @@ let's run again. I get:
     Specification: basic location
 
 So I am told that the problem lies in "basic location". So now what I want to show is how easy it is for me to smoke down the problem. Basically I just eval lines in the file. The `load-file` statements are optional as are the setting of globals: *dbg-name*, *loc-pat* *dbgr*, and *text*. So look down for "basic-location" and when I eval `(loc-match text)` I get `nil` back. If this isn't enough and I want to debug into *loc-match()* I can do that. I'll have to copy *loc-match* to `M-x edebug-defun` it. 
+  
+**Describe and show a run of all of the tests***
 
-**...to be continued...**
+**...to be continued...*
