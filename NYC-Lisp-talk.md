@@ -87,73 +87,7 @@ called, well, load-path. (Ruby does borrow from Lisp.) But I think
 `load_path` is evil. Perhaps a necessary evil, but still evil. Go into
 Emacs and look at load-path. Here's mine: 
 
-      ("/home/rocky/.emacs.d/elpa/epresent-0.1/"
-"/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/"
-"/home/rocky/.emacs.d/elpa/rvm-1.1/"
-"/home/rocky/.emacs.d/elpa/test-case-mode-0.1/"
-"/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/"
-"/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/"
-"/usr/share/emacs/site-lisp/ruby1.8-elisp"
-"/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp"
-"/usr/share/emacs-snapshot/site-lisp/remake"
-"/usr/share/emacs/site-lisp/mgp/"
-"/usr/share/emacs/23.1.50/site-lisp/auctex"
-"/usr/share/emacs-snapshot/site-lisp/anthy"
-"/usr/share/emacs-snapshot/site-lisp/mailcrypt"
-"/usr/share/emacs/site-lisp/autoconf"
-"/usr/share/emacs-snapshot/site-lisp/auctex"
-"/usr/share/emacs/site-lisp/auctex"
-"/usr/share/emacs/site-lisp/mailcrypt"
-"/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot"
-"/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp"
-"/usr/local/share/emacs/site-lisp"
-"/usr/local/share/emacs/site-lisp/dbgr"
-"/usr/local/share/emacs/site-lisp/dbgr/common"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger"
-"/usr/local/share/emacs/site-lisp/dbgr/lang"
-"/usr/local/share/emacs/site-lisp/dbgr/common/buffer"
-"/usr/local/share/emacs/site-lisp/dbgr/common/init"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/remake"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx"
-"/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb"
-"/usr/share/emacs/23.1.50/site-lisp"
-"/usr/share/emacs/23.1.50/site-lisp/anthy"
-"/usr/share/emacs/23.1.50/site-lisp/cmake-data"
-"/usr/share/emacs/23.1.50/site-lisp/global"
-"/usr/share/emacs/23.1.50/site-lisp/mailcrypt"
-"/usr/share/emacs/23.1.50/site-lisp/ocaml-mode"
-"/usr/share/emacs/23.1.50/site-lisp/remake"
-"/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp"
-"/usr/share/emacs/23.1.50/lisp/url"
-"/usr/share/emacs/23.1.50/lisp/textmodes"
-"/usr/share/emacs/23.1.50/lisp/progmodes"
-"/usr/share/emacs/23.1.50/lisp/play"
-"/usr/share/emacs/23.1.50/lisp/org"
-"/usr/share/emacs/23.1.50/lisp/nxml"
-"/usr/share/emacs/23.1.50/lisp/net"
-"/usr/share/emacs/23.1.50/lisp/mh-e"
-"/usr/share/emacs/23.1.50/lisp/mail"
-"/usr/share/emacs/23.1.50/lisp/language"
-"/usr/share/emacs/23.1.50/lisp/international"
-"/usr/share/emacs/23.1.50/lisp/gnus"
-"/usr/share/emacs/23.1.50/lisp/eshell"
-"/usr/share/emacs/23.1.50/lisp/erc"
-"/usr/share/emacs/23.1.50/lisp/emulation"
-"/usr/share/emacs/23.1.50/lisp/emacs-lisp"
-"/usr/share/emacs/23.1.50/lisp/calendar"
-"/usr/share/emacs/23.1.50/lisp/calc"
-"/usr/share/emacs/23.1.50/lisp/obsolete"
-"/usr/share/emacs/23.1.50/leim")
+      ("/home/rocky/.emacs.d/elpa/epresent-0.1/" "/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/" "/home/rocky/.emacs.d/elpa/rvm-1.1/" "/home/rocky/.emacs.d/elpa/test-case-mode-0.1/" "/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/" "/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/" "/usr/share/emacs/site-lisp/ruby1.8-elisp" "/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp" "/usr/share/emacs-snapshot/site-lisp/remake" "/usr/share/emacs/site-lisp/mgp/" "/usr/share/emacs/23.1.50/site-lisp/auctex" "/usr/share/emacs-snapshot/site-lisp/anthy" "/usr/share/emacs-snapshot/site-lisp/mailcrypt" "/usr/share/emacs/site-lisp/autoconf" "/usr/share/emacs-snapshot/site-lisp/auctex" "/usr/share/emacs/site-lisp/auctex" "/usr/share/emacs/site-lisp/mailcrypt" "/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot" "/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp" "/usr/local/share/emacs/site-lisp" "/usr/local/share/emacs/site-lisp/dbgr" "/usr/local/share/emacs/site-lisp/dbgr/common" "/usr/local/share/emacs/site-lisp/dbgr/debugger" "/usr/local/share/emacs/site-lisp/dbgr/lang" "/usr/local/share/emacs/site-lisp/dbgr/common/buffer" "/usr/local/share/emacs/site-lisp/dbgr/common/init" "/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr" "/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug" "/usr/local/share/emacs/site-lisp/dbgr/debugger/remake" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx" "/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb" "/usr/share/emacs/23.1.50/site-lisp" "/usr/share/emacs/23.1.50/site-lisp/anthy" "/usr/share/emacs/23.1.50/site-lisp/cmake-data" "/usr/share/emacs/23.1.50/site-lisp/global" "/usr/share/emacs/23.1.50/site-lisp/mailcrypt" "/usr/share/emacs/23.1.50/site-lisp/ocaml-mode" "/usr/share/emacs/23.1.50/site-lisp/remake" "/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp" "/usr/share/emacs/23.1.50/lisp/url" "/usr/share/emacs/23.1.50/lisp/textmodes" "/usr/share/emacs/23.1.50/lisp/progmodes" "/usr/share/emacs/23.1.50/lisp/play" "/usr/share/emacs/23.1.50/lisp/org" "/usr/share/emacs/23.1.50/lisp/nxml" "/usr/share/emacs/23.1.50/lisp/net" "/usr/share/emacs/23.1.50/lisp/mh-e" "/usr/share/emacs/23.1.50/lisp/mail" "/usr/share/emacs/23.1.50/lisp/language" "/usr/share/emacs/23.1.50/lisp/international" "/usr/share/emacs/23.1.50/lisp/gnus" "/usr/share/emacs/23.1.50/lisp/eshell" "/usr/share/emacs/23.1.50/lisp/erc" "/usr/share/emacs/23.1.50/lisp/emulation" "/usr/share/emacs/23.1.50/lisp/emacs-lisp" "/usr/share/emacs/23.1.50/lisp/calendar" "/usr/share/emacs/23.1.50/lisp/calc" "/usr/share/emacs/23.1.50/lisp/obsolete" "/usr/share/emacs/23.1.50/leim")
 
 This is an incompressible jumble of stuff most of it I don't have a
 clue about; if someone pressed me as to whether it represented what I
@@ -169,10 +103,10 @@ Emacs lisp called "load" and that's what I want.
 
 ##Emacs-load-relative##
 
-I wrote this package to allow me to do the kind of robust internal
-linking I want. It uses `load` in which one specifies a specific file
-name instead of `load-library` which uses `load-path`. Let me give a
-few examples from the Emacs debugger front-end project.
+I wrote [emacs-load-relaitve](http://github.com/rocky/emacs-load-relative) to allow me to do the kind of robust internal
+linking I want. It uses Emacs primitive `load` which takes a file
+name instead of `load-library` which searches for a file using `load-path`. Let me give a
+few examples from the Emacs debugger front-end project, [emacs-dbgr](http://github.com/rocky/emacs-dbgr).
 
 In its simplest form one can write: 
   
@@ -188,7 +122,7 @@ symbol:
     (load-relative "my-module" 'dbgr)
 
 This just says that if you don't find "my-module" around, if you can
-find the file associated with a 'dbgr provide, use the directory that
+find the file associated with `provide 'dbgr`, use the directory that
 file was in as the starting point in a relative file search.
 
 Another slight variation is `require-relative` which uses underneath
@@ -197,12 +131,14 @@ the form which in fact is mostly used in my project:
 
 Inside `dbgr/debugger/trepan.pl/init.el` 
 
+```lisp
     (require-relative-list '("../../common/regexp" 
 			    "../../common/loc" 
 			    "../../common/init") 
 			    "dbgr-")
+```
 
-Not here that locations span different directories. So for example I
+Note here that locations span different directories. So for example I
 should find `dbgr/common/regexp.el` or the compiled version which ends
 in `elc`. 
 
@@ -213,7 +149,7 @@ or behaviors before one writes code. These schools are abbreviated TDD
 (Test-Driven Development) and BDD (Behavior-Driven Development). 
 
 I don't strictly follow this, but I do believe testing is very
-important. Many of the test frameworks around are modeled off of one
+important. A number of basic test frameworks around are modeled off of one
 for Java called Junit. 
 
 I looked around for test frameworks for Emacs.
@@ -238,9 +174,9 @@ test](http://github.com/rocky/emacs-test-unit).
 I currently have 39 tests files for this one project which is pretty
 small for my goal, given that there are about 90 emacs lisp
 files. However I still have more automated test files than the entire
-Emacs 24 project has using elsr in "automated tests".
+Emacs 24 project has using *elr* in "automated tests".
 
-But now let's dive into a test. The `emacs-dbgr` project supports
+But now let's dive into a test. The *emacs-dbgr* project supports
 quite a a few debuggers and programming languages. In order to do
 that, we need to be able to postion information from the debuggers and
 and programming languages. There are tables of regular expressions in
@@ -252,8 +188,8 @@ regular expressions.”   Now they have two problems.
 
 In my situation, it is hard for me to imagine using anything *but*
 some sort of regular expressions. And the tests make using them
-manageable. I'll use thee program that tests `gdb` regular expressions
-since `gdb` is probably the most familiar debugger of any that I
+manageable. I'll use the test program which tests `gdb` regular expressions.
+I use  `gdb` since that is probably the most familiar debugger of any that I
 support.
 
 At the top of the file I have this: 
@@ -270,7 +206,7 @@ code file rather than give Emacs a choice as to whether to use the
 compiled version or not. Here, I *always* want to use the source code. 
 
 I could use `load-relative` that I mentioned previously. Instead I am
-using the Emacs primative which has a restriction that the test has to
+using the Emacs primitive which has a restriction that the test has to
 be run from the *test* directory. For testing, that's an okay
 limitation. For general development generally I want to do better.
 
@@ -293,27 +229,24 @@ Finally at the end of the file I run the tests with:
 Ok. So as I said I can run this inside the Emacs with `M-x
 eval-current-buffer`.  And when I run this I get:
 
-   Running specs tagged "regexp-gdb": .... 0 problems in 4
-specifications using 18 assertions. (0 seconds)
+    Running specs tagged "regexp-gdb": .... 0 problems in 4
+    specifications using 18 assertions. (0 seconds)
 
-*elr* has slicker looking output for an interactive run, but for my
-purposes, the above is fine. This is fine when things go right, but
-what happens when there's a failure? Ok. Let's introduce one to see.
+*elr* has slightly slicker looking output for an interactive run. But for my purposes, the above is fine. But what happens when there's a failure? Ok. Let's introduce one to see.
 
 I remove the "g" in "beg" in the `../dbgr/debugger/gdb/init.el` and
 let's run again. I get: 
 
     Running specs tagged "regexp-gdb": F 1 problem in 1 specification
-using 1 assertions. (0 seconds) Context: traceback location matching    
-	Specification: basic location
+    using 1 assertions. (0 seconds) Context: traceback location matching    
+    Specification: basic location
 
 So I am told that the problem lies in "basic location". So now what I
 want to show is how easy it is for me to smoke down the problem.
 Basically I just eval lines in the file. The `load-file` statements
 are optional as are the setting of globals: *dbg-name*, *loc-pat*
-*dbgr*, and *text*. So look down for "basic-localtion" and when I eval
+*dbgr*, and *text*. So look down for "basic-location" and when I eval
 `(loc-match text)` I get `nil` back. If this isn't enough and I want
-to debug into `loc-match` I can do that. I'll have to copy loc-match
-to edebug-defun it. 
+to debug into *loc-match()* I can do that. I'll have to copy *loc-match* to `M-x edebug-defun` it. 
 
 **...to be continued...**
