@@ -1,4 +1,12 @@
-#Overview#
+#Lisp NYC Talk#
+
+##Introduction##
+
+Hi -- 
+
+Thanks for coming. The overall plan is to show a little demo of a large piece of software in Emacs Lisp I wrote. Then I want to go a little into the development process, I use. Feel free to stop me along the way to offer differing views, tools or thoughts. At the end I'm going to leave open-ended delving more into the specific structure of the program but I'm happy to do that if anyone is interested.
+
+So first let me show the code in action as a year and a half ago. 
 
 _Show [DebConf 2010 Conference Lightening
 Talk.](https://github.com/rocky/emacs-dbgr/wiki/Debconf2010-emacs-pydbgr.ogv)_
@@ -7,7 +15,7 @@ Now that you have some sense of what I'm working on let me totally
 switch to the other end of my spectrum -- the development environment
 I work in.
 
-#Requirements#
+##Requirements##
 
 Here are the things that are important to me.
 
@@ -34,9 +42,9 @@ in batch
 
 - - - -
 
-#The Linking problem#
+##The Linking problem##
 
-##Internal versus External##
+###Internal versus External###
 
 A (large) Emacs Lisp program uses modules from many places. Some
 modules reside from inside the project and some reside from
@@ -80,7 +88,7 @@ true for modules in Ruby greater than 1.9 and greater. There is
 something called `require` and `require_relative` which works like the
 two kinds of `#includes` above. 
 
-##Load path is evil##
+###Load path is evil###
 
 In Emacs Lisp, the thing like INCLUDE for C or $LOAD_PATH in Ruby is
 called, well, load-path. (Ruby does borrow from Lisp.) But I think
@@ -96,7 +104,7 @@ Given the complexity of load-path, it is fragile. I have to hope that name space
 But also judge this in light of my requirement that I want to be able to run a development version while there may be an installed version around. With load-path this is hopeless. There is something else in
 Emacs lisp called "load" and that's what I want. 
 
-##Emacs-load-relative##
+###Emacs-load-relative###
 
 I wrote [emacs-load-relaitve](http://github.com/rocky/emacs-load-relative) to allow me to do the kind of robust internal
 linking I want. It uses Emacs primitive `load` which takes a file
@@ -137,7 +145,7 @@ Note here that locations span different directories. So for example I
 should find `dbgr/common/regexp.el` or the compiled version which ends
 in `elc`. 
 
-#Testing#
+##Testing##
 
 There are current schools of programming that suggest one writes tests
 or behaviors before one writes code. These schools are abbreviated TDD
@@ -162,6 +170,7 @@ on this, *elr* was a little difficient in running tests in batch mode.
 But I see now that this has been fixed. So I will eventually redo my
 tests. 
 
+###emacs-test-unit###
 However for this talk lemme stick with what I know best to show how
 testing works with [my modifications to necromancy's unit
 test](http://github.com/rocky/emacs-test-unit).
