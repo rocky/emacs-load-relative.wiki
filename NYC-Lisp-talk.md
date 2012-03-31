@@ -89,16 +89,11 @@ Emacs and look at load-path. Here's mine:
 
       ("/home/rocky/.emacs.d/elpa/epresent-0.1/" "/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/" "/home/rocky/.emacs.d/elpa/rvm-1.1/" "/home/rocky/.emacs.d/elpa/test-case-mode-0.1/" "/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/" "/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/" "/usr/share/emacs/site-lisp/ruby1.8-elisp" "/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp" "/usr/share/emacs-snapshot/site-lisp/remake" "/usr/share/emacs/site-lisp/mgp/" "/usr/share/emacs/23.1.50/site-lisp/auctex" "/usr/share/emacs-snapshot/site-lisp/anthy" "/usr/share/emacs-snapshot/site-lisp/mailcrypt" "/usr/share/emacs/site-lisp/autoconf" "/usr/share/emacs-snapshot/site-lisp/auctex" "/usr/share/emacs/site-lisp/auctex" "/usr/share/emacs/site-lisp/mailcrypt" "/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot" "/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp" "/usr/local/share/emacs/site-lisp" "/usr/local/share/emacs/site-lisp/dbgr" "/usr/local/share/emacs/site-lisp/dbgr/common" "/usr/local/share/emacs/site-lisp/dbgr/debugger" "/usr/local/share/emacs/site-lisp/dbgr/lang" "/usr/local/share/emacs/site-lisp/dbgr/common/buffer" "/usr/local/share/emacs/site-lisp/dbgr/common/init" "/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr" "/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug" "/usr/local/share/emacs/site-lisp/dbgr/debugger/remake" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx" "/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb" "/usr/share/emacs/23.1.50/site-lisp" "/usr/share/emacs/23.1.50/site-lisp/anthy" "/usr/share/emacs/23.1.50/site-lisp/cmake-data" "/usr/share/emacs/23.1.50/site-lisp/global" "/usr/share/emacs/23.1.50/site-lisp/mailcrypt" "/usr/share/emacs/23.1.50/site-lisp/ocaml-mode" "/usr/share/emacs/23.1.50/site-lisp/remake" "/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp" "/usr/share/emacs/23.1.50/lisp/url" "/usr/share/emacs/23.1.50/lisp/textmodes" "/usr/share/emacs/23.1.50/lisp/progmodes" "/usr/share/emacs/23.1.50/lisp/play" "/usr/share/emacs/23.1.50/lisp/org" "/usr/share/emacs/23.1.50/lisp/nxml" "/usr/share/emacs/23.1.50/lisp/net" "/usr/share/emacs/23.1.50/lisp/mh-e" "/usr/share/emacs/23.1.50/lisp/mail" "/usr/share/emacs/23.1.50/lisp/language" "/usr/share/emacs/23.1.50/lisp/international" "/usr/share/emacs/23.1.50/lisp/gnus" "/usr/share/emacs/23.1.50/lisp/eshell" "/usr/share/emacs/23.1.50/lisp/erc" "/usr/share/emacs/23.1.50/lisp/emulation" "/usr/share/emacs/23.1.50/lisp/emacs-lisp" "/usr/share/emacs/23.1.50/lisp/calendar" "/usr/share/emacs/23.1.50/lisp/calc" "/usr/share/emacs/23.1.50/lisp/obsolete" "/usr/share/emacs/23.1.50/leim")
 
-This is an incompressible jumble of stuff most of it I don't have a
-clue about; if someone pressed me as to whether it represented what I
-want, I'd have to give an opinion based on empiric use. 
+This is an incompressible jumble of stuff most of it I don't have a clue about; if someone pressed me as to whether it represented what I want, I'd have to give an opinion based on empiric use. 
 
-Given the complexity of load-path, it is fragile. I have to hope that
-name spaces are distinct. 
+Given the complexity of load-path, it is fragile. I have to hope that name spaces are distinct. 
 
-But also judge this in light of my requirement that I want to be able
-to run a development version while there may be an installed version
-around. With load-path this is hopeless. There is something else in
+But also judge this in light of my requirement that I want to be able to run a development version while there may be an installed version around. With load-path this is hopeless. There is something else in
 Emacs lisp called "load" and that's what I want. 
 
 ##Emacs-load-relative##
@@ -186,11 +181,8 @@ dictum](http://regex.info/blog/2006-09-15/247):
 > Some people, when confronted with a problem, think “I know, I'll use
 regular expressions.”   Now they have two problems. 
 
-In my situation, it is hard for me to imagine using anything *but*
-some sort of regular expressions. And the tests make using them
-manageable. I'll use the test program which tests `gdb` regular expressions.
-I use  `gdb` since that is probably the most familiar debugger of any that I
-support.
+In my situation, it is hard for me to imagine using anything *but* wome sort of regular expressions. And the unit tests using regular expressions manageable. I'll use the test program which tests `gdb` regular expressions. (I use `gdb` since that is probably the most familiar debugger of any that I
+support.)
 
 At the top of the file I have this: 
 
@@ -200,14 +192,10 @@ At the top of the file I have this:
     (load-file "../dbgr/debugger/gdb/init.el")
 ```
 
-The first line with `require` pulls down my test code. Notice that the
-second line uses a "load-file". And also notice I specify the source
-code file rather than give Emacs a choice as to whether to use the
+The first line with `require` pulls down my test code. Notice that the second line uses a "load-file". And also notice I specify the source code file rather than give Emacs a choice as to whether to use the
 compiled version or not. Here, I *always* want to use the source code. 
 
-I could use `load-relative` that I mentioned previously. Instead I am
-using the Emacs primitive which has a restriction that the test has to
-be run from the *test* directory. For testing, that's an okay
+I could use `load-relative` that I mentioned previously. Instead I am using the Emacs primitive which has a restriction that the test has to be run from the *test* directory. For testing, that's an okay
 limitation. For general development generally I want to do better.
 
 Next comes: 
@@ -241,12 +229,6 @@ let's run again. I get:
     using 1 assertions. (0 seconds) Context: traceback location matching    
     Specification: basic location
 
-So I am told that the problem lies in "basic location". So now what I
-want to show is how easy it is for me to smoke down the problem.
-Basically I just eval lines in the file. The `load-file` statements
-are optional as are the setting of globals: *dbg-name*, *loc-pat*
-*dbgr*, and *text*. So look down for "basic-location" and when I eval
-`(loc-match text)` I get `nil` back. If this isn't enough and I want
-to debug into *loc-match()* I can do that. I'll have to copy *loc-match* to `M-x edebug-defun` it. 
+So I am told that the problem lies in "basic location". So now what I want to show is how easy it is for me to smoke down the problem. Basically I just eval lines in the file. The `load-file` statements are optional as are the setting of globals: *dbg-name*, *loc-pat* *dbgr*, and *text*. So look down for "basic-location" and when I eval `(loc-match text)` I get `nil` back. If this isn't enough and I want to debug into *loc-match()* I can do that. I'll have to copy *loc-match* to `M-x edebug-defun` it. 
 
 **...to be continued...**
