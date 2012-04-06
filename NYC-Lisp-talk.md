@@ -48,7 +48,7 @@ in batch
 
 A (large) Emacs Lisp program uses modules from many places. Some
 modules reside from inside the project and some reside from
-outside.Furthermore there is a certain fluidity here in that one may
+outside. Furthermore there is a certain fluidity here in that one may
 start with a module residing inside the project and then later decide
 to make it an independent project.
 
@@ -76,7 +76,7 @@ which could legally be written as
 
     #include </usr/include/stdio.h>
 
-but in practice is never written that way; it woudl be frowned on if
+but in practice is never written that way; it would be frowned on if
 it were. 
 
 The first #include instructs a compiler in the filesystem (relative to
@@ -106,7 +106,7 @@ Emacs lisp called "load" and that's what I want.
 
 ###Emacs-load-relative###
 
-I wrote [emacs-load-relaitve](http://github.com/rocky/emacs-load-relative) to allow me to do the kind of robust internal
+I wrote [emacs-load-relative](http://github.com/rocky/emacs-load-relative) to allow me to do the kind of robust internal
 linking I want. It uses Emacs primitive `load` which takes a file
 name instead of `load-library` which searches for a file using `load-path`. Let me give a
 few examples from the Emacs debugger front-end project, [emacs-dbgr](http://github.com/rocky/emacs-dbgr).
@@ -166,7 +166,7 @@ which is now developed as part of Emacs.
 
 Coming back to the requirements again, I need to be able to test each
 module either interactively or in batch. At the time I started working
-on this, *elr* was a little difficient in running tests in batch mode.
+on this, *elr* was a little deficient in running tests in batch mode.
 But I see now that this has been fixed. So I will eventually redo my
 tests. 
 
@@ -182,7 +182,7 @@ Emacs 24 project has using *elr* in "automated tests".
 
 But now let's dive into a test. The *emacs-dbgr* project supports
 quite a a few debuggers and programming languages. In order to do
-that, we need to be able to postion information from the debuggers and
+that, we need to be able to position information from the debuggers and
 and programming languages. There are tables of regular expressions in
 support of this. And recall [jwz's
 dictum](http://regex.info/blog/2006-09-15/247): 
@@ -190,7 +190,7 @@ dictum](http://regex.info/blog/2006-09-15/247):
 > Some people, when confronted with a problem, think “I know, I'll use
 regular expressions.”   Now they have two problems. 
 
-In my situation, it is hard for me to imagine using anything *but* wome sort of regular expressions. And the unit tests using regular expressions manageable. I'll use the test program which tests `gdb` regular expressions. (I use `gdb` since that is probably the most familiar debugger of any that I
+In my situation, it is hard for me to imagine using anything *but* some sort of regular expressions. And the unit tests using regular expressions manageable. I'll use the test program which tests `gdb` regular expressions. (I use `gdb` since that is probably the most familiar debugger of any that I
 support.)
 
 At the top of the file I have this: 
