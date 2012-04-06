@@ -240,6 +240,50 @@ let's run again. I get:
 
 So I am told that the problem lies in "basic location". So now what I want to show is how easy it is for me to smoke down the problem. Basically I just eval lines in the file. The `load-file` statements are optional as are the setting of globals: *dbg-name*, *loc-pat* *dbgr*, and *text*. So look down for "basic-location" and when I eval `(loc-match text)` I get `nil` back. If this isn't enough and I want to debug into *loc-match()* I can do that. I'll have to copy *loc-match* to `M-x edebug-defun` it. 
   
-*Describe and show a run of all of the tests*
+###Running tests in batch###
 
-**...to be continued...**
+To run all the tests I have them strung together in a GNU Makefile. I wrote version of GNU Make that adds a `--tasks` option which shows you what the "interesting" targets are. (If you are familiar with Ruby's "rake", it has a similar flag). Let me run that to find the target. 
+
+    M-x `compile`
+    remake --tasks 
+
+    remake --tasks
+    CTAGS
+    ChangeLog
+    ...
+    check
+    check-am
+    check-recursive
+    check-short	# Run all tests without bloated output
+    ...
+
+I'll run this via GNU Make `make --check-short`, and I get output like this:
+
+    make check-short
+    make check 2>&1  | ruby make-check-filter.rb
+    Running specs tagged "bp":
+    .
+    0 problems in 1 specification using 1 assertions. (0 seconds)
+    Running specs tagged "dbgr-buf-bt-pydbgr":
+    .
+    0 problems in 1 specification using 8 assertions. (0 seconds)
+    Running specs tagged "dbgr-buf-bt-rdebug":
+    .
+    0 problems in 1 specification using 10 assertions. (0 seconds)
+    Running specs tagged "dbgr-buf-bt-trepan":
+    .
+    0 problems in 1 specification using 12 assertions. (0 seconds)
+    Running specs tagged "dbgr-buf-bt-trepanx":
+    .
+    0 problems in 1 specification using 11 assertions. (0 seconds)
+    Running specs tagged "dbgr-buf-bt-zshdb":
+    .
+    0 problems in 1 specification using 3 assertions. (1 seconds)
+    Running specs tagged "dbgr-buf-bt":
+    ...
+    0 problems in 3 specifications using 3 assertions. (0 seconds)
+    Running specs tagged "dbgr-buf-cmd":
+
+The number of dots just gives a running count of the number of specifications.
+
+I think I'll stop here and take questions or comments. 
