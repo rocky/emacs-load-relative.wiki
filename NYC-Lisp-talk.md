@@ -247,7 +247,6 @@ To run all the tests I have them strung together in a GNU Makefile. I wrote vers
     M-x `compile`
     remake --tasks 
 
-    remake --tasks
     CTAGS
     ChangeLog
     ...
