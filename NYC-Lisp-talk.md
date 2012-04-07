@@ -4,7 +4,18 @@
 
 Hi -- 
 
-Thanks for coming. The overall plan is to show a little demo of a large piece of software in Emacs Lisp I wrote. Then I want to go a little into the development process, I use. Feel free to stop me along the way to offer differing views, tools or thoughts. At the end I'm going to leave open-ended delving more into the specific structure of the program but I'm happy to do that if anyone is interested.
+Thanks for coming, and thanks to Heow for inviting me. 
+
+I generally don't give talks, but when I do it is generally on something important to me. Here, this talk is a very personal opinion on Software development that I have come to use in Emacs Lisp, which has made making large programs tractable for me. 
+
+Feel free to stop me along the way to offer differing views, tools or thoughts. At the end I'm going to leave open-ended delving more into the specific structure of the program but I'm happy to do that if anyone is interested.
+
+Five or so years back, I was exposed to this framework called "Ruby on Rails". A framework is a little bit like a religion: it makes some things easy to do if you go along with it. (And conversely if you don't, you can take a lot of flack for not doing so--ask Galileo.)
+
+One of the tenents in Ruby on Rails is a rigorous approach to testing.
+I will go over how I do this in Emacs Lisp. Also imporant to me is building large programs from littler modular smaller ones.
+
+The overall plan is to show a little demo of a large piece of software in Emacs Lisp I wrote. Then I want to go a little into the development process, I use. 
 
 So first let me show the code in action as a year and a half ago. 
 
