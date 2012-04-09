@@ -6,16 +6,28 @@ Hi --
 
 Thanks for coming, and thanks to Heow for inviting me. 
 
-I generally don't give talks, but when I do it is generally on something important to me. Here, this talk is a very personal opinion on Software development that I have come to use in Emacs Lisp, which has made making large programs tractable for me. 
+I generally don't give talks, but when I do it is generally on
+something important to me. Here, this talk is a very personal opinion
+on Software development that I have come to use in Emacs Lisp, which
+has made making large programs tractable for me. 
 
-Feel free to stop me along the way to offer differing views, tools or thoughts. At the end I'm going to leave open-ended delving more into the specific structure of the program but I'm happy to do that if anyone is interested.
+Feel free to stop me along the way to offer differing views, tools or
+thoughts. I wasn't planning on discussing much of the internals or
+even user-interface of large program I am using as an example. But at
+the end I'm happy to delve more in into that for those interested.
 
-Five or so years back, I was exposed to this framework called "Ruby on Rails". A framework is a little bit like a religion: it makes some things easy to do if you go along with it. (And conversely if you don't, you can take a lot of flack for not doing so--ask Galileo.)
+Five or so years back, I was exposed to this framework called "Ruby on
+Rails". A framework is a little bit like a religion: it makes some
+things easy to do if you go along with it. (And conversely if you
+don't, you can take a lot of flack for not doing so--ask Galileo.)
 
 One of the tenents in Ruby on Rails is a rigorous approach to testing.
-I will go over how I do this in Emacs Lisp. Also imporant to me is building large programs from littler modular smaller ones.
+I will go over how I do this in Emacs Lisp. Also imporant to me is
+building large programs from littler modular smaller ones.
 
-The overall plan is to show a little demo of a large piece of software in Emacs Lisp I wrote. Then I want to go a little into the development process, I use. 
+The overall plan is to show a little demo of a large piece of software
+in Emacs Lisp. Then I want to go a little into the development
+process, I use. 
 
 So first let me show the code in action as a year and a half ago. 
 
@@ -106,21 +118,96 @@ called, well, load-path. (Ruby does borrow from Lisp.) But I think
 `load_path` is evil. Perhaps a necessary evil, but still evil. Go into
 Emacs and look at load-path. Here's mine: 
 
-      ("/home/rocky/.emacs.d/elpa/epresent-0.1/" "/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/" "/home/rocky/.emacs.d/elpa/rvm-1.1/" "/home/rocky/.emacs.d/elpa/test-case-mode-0.1/" "/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/" "/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/" "/usr/share/emacs/site-lisp/ruby1.8-elisp" "/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp" "/usr/share/emacs-snapshot/site-lisp/remake" "/usr/share/emacs/site-lisp/mgp/" "/usr/share/emacs/23.1.50/site-lisp/auctex" "/usr/share/emacs-snapshot/site-lisp/anthy" "/usr/share/emacs-snapshot/site-lisp/mailcrypt" "/usr/share/emacs/site-lisp/autoconf" "/usr/share/emacs-snapshot/site-lisp/auctex" "/usr/share/emacs/site-lisp/auctex" "/usr/share/emacs/site-lisp/mailcrypt" "/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot" "/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp" "/usr/local/share/emacs/site-lisp" "/usr/local/share/emacs/site-lisp/dbgr" "/usr/local/share/emacs/site-lisp/dbgr/common" "/usr/local/share/emacs/site-lisp/dbgr/debugger" "/usr/local/share/emacs/site-lisp/dbgr/lang" "/usr/local/share/emacs/site-lisp/dbgr/common/buffer" "/usr/local/share/emacs/site-lisp/dbgr/common/init" "/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr" "/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug" "/usr/local/share/emacs/site-lisp/dbgr/debugger/remake" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx" "/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb" "/usr/share/emacs/23.1.50/site-lisp" "/usr/share/emacs/23.1.50/site-lisp/anthy" "/usr/share/emacs/23.1.50/site-lisp/cmake-data" "/usr/share/emacs/23.1.50/site-lisp/global" "/usr/share/emacs/23.1.50/site-lisp/mailcrypt" "/usr/share/emacs/23.1.50/site-lisp/ocaml-mode" "/usr/share/emacs/23.1.50/site-lisp/remake" "/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp" "/usr/share/emacs/23.1.50/lisp/url" "/usr/share/emacs/23.1.50/lisp/textmodes" "/usr/share/emacs/23.1.50/lisp/progmodes" "/usr/share/emacs/23.1.50/lisp/play" "/usr/share/emacs/23.1.50/lisp/org" "/usr/share/emacs/23.1.50/lisp/nxml" "/usr/share/emacs/23.1.50/lisp/net" "/usr/share/emacs/23.1.50/lisp/mh-e" "/usr/share/emacs/23.1.50/lisp/mail" "/usr/share/emacs/23.1.50/lisp/language" "/usr/share/emacs/23.1.50/lisp/international" "/usr/share/emacs/23.1.50/lisp/gnus" "/usr/share/emacs/23.1.50/lisp/eshell" "/usr/share/emacs/23.1.50/lisp/erc" "/usr/share/emacs/23.1.50/lisp/emulation" "/usr/share/emacs/23.1.50/lisp/emacs-lisp" "/usr/share/emacs/23.1.50/lisp/calendar" "/usr/share/emacs/23.1.50/lisp/calc" "/usr/share/emacs/23.1.50/lisp/obsolete" "/usr/share/emacs/23.1.50/leim")
+      ("/home/rocky/.emacs.d/elpa/epresent-0.1/"
+"/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/"
+"/home/rocky/.emacs.d/elpa/rvm-1.1/"
+"/home/rocky/.emacs.d/elpa/test-case-mode-0.1/"
+"/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/"
+"/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/"
+"/usr/share/emacs/site-lisp/ruby1.8-elisp"
+"/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp"
+"/usr/share/emacs-snapshot/site-lisp/remake"
+"/usr/share/emacs/site-lisp/mgp/"
+"/usr/share/emacs/23.1.50/site-lisp/auctex"
+"/usr/share/emacs-snapshot/site-lisp/anthy"
+"/usr/share/emacs-snapshot/site-lisp/mailcrypt"
+"/usr/share/emacs/site-lisp/autoconf"
+"/usr/share/emacs-snapshot/site-lisp/auctex"
+"/usr/share/emacs/site-lisp/auctex"
+"/usr/share/emacs/site-lisp/mailcrypt"
+"/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot"
+"/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp"
+"/usr/local/share/emacs/site-lisp"
+"/usr/local/share/emacs/site-lisp/dbgr"
+"/usr/local/share/emacs/site-lisp/dbgr/common"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger"
+"/usr/local/share/emacs/site-lisp/dbgr/lang"
+"/usr/local/share/emacs/site-lisp/dbgr/common/buffer"
+"/usr/local/share/emacs/site-lisp/dbgr/common/init"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/remake"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx"
+"/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb"
+"/usr/share/emacs/23.1.50/site-lisp"
+"/usr/share/emacs/23.1.50/site-lisp/anthy"
+"/usr/share/emacs/23.1.50/site-lisp/cmake-data"
+"/usr/share/emacs/23.1.50/site-lisp/global"
+"/usr/share/emacs/23.1.50/site-lisp/mailcrypt"
+"/usr/share/emacs/23.1.50/site-lisp/ocaml-mode"
+"/usr/share/emacs/23.1.50/site-lisp/remake"
+"/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp"
+"/usr/share/emacs/23.1.50/lisp/url"
+"/usr/share/emacs/23.1.50/lisp/textmodes"
+"/usr/share/emacs/23.1.50/lisp/progmodes"
+"/usr/share/emacs/23.1.50/lisp/play"
+"/usr/share/emacs/23.1.50/lisp/org"
+"/usr/share/emacs/23.1.50/lisp/nxml"
+"/usr/share/emacs/23.1.50/lisp/net"
+"/usr/share/emacs/23.1.50/lisp/mh-e"
+"/usr/share/emacs/23.1.50/lisp/mail"
+"/usr/share/emacs/23.1.50/lisp/language"
+"/usr/share/emacs/23.1.50/lisp/international"
+"/usr/share/emacs/23.1.50/lisp/gnus"
+"/usr/share/emacs/23.1.50/lisp/eshell"
+"/usr/share/emacs/23.1.50/lisp/erc"
+"/usr/share/emacs/23.1.50/lisp/emulation"
+"/usr/share/emacs/23.1.50/lisp/emacs-lisp"
+"/usr/share/emacs/23.1.50/lisp/calendar"
+"/usr/share/emacs/23.1.50/lisp/calc"
+"/usr/share/emacs/23.1.50/lisp/obsolete"
+"/usr/share/emacs/23.1.50/leim")
 
-This is an incompressible jumble of stuff most of it I don't have a clue about; if someone pressed me as to whether it represented what I want, I'd have to give an opinion based on empiric use. 
+This is an incompressible jumble of stuff most of it I don't have a
+clue about; if someone pressed me as to whether it represented what I
+want, I'd have to give an opinion based on empiric use. 
 
-Given the complexity of load-path, it is fragile. I have to hope that name spaces are distinct. 
+Given the complexity of load-path, it is fragile. I have to hope that
+name spaces are distinct. 
 
-But also judge this in light of my requirement that I want to be able to run a development version while there may be an installed version around. With load-path this is hopeless. There is something else in
+But also judge this in light of my requirement that I want to be able
+to run a development version while there may be an installed version
+around. With load-path this is hopeless. There is something else in
 Emacs lisp called "load" and that's what I want. 
 
 ###Emacs-load-relative###
 
-I wrote [emacs-load-relative](http://github.com/rocky/emacs-load-relative) to allow me to do the kind of robust internal
+I wrote
+[emacs-load-relative](http://github.com/rocky/emacs-load-relative) to
+allow me to do the kind of robust internal
 linking I want. It uses Emacs primitive `load` which takes a file
-name instead of `load-library` which searches for a file using `load-path`. Let me give a
-few examples from the Emacs debugger front-end project, [emacs-dbgr](http://github.com/rocky/emacs-dbgr).
+name instead of `load-library` which searches for a file using
+`load-path`. Let me give a
+few examples from the Emacs debugger front-end project,
+[emacs-dbgr](http://github.com/rocky/emacs-dbgr).
 
 In its simplest form one can write: 
   
@@ -163,7 +250,8 @@ or behaviors before one writes code. These schools are abbreviated TDD
 (Test-Driven Development) and BDD (Behavior-Driven Development). 
 
 I don't strictly follow this, but I do believe testing is very
-important. A number of basic test frameworks around are modeled off of one
+important. A number of basic test frameworks around are modeled off of
+one
 for Java called Junit. 
 
 I looked around for test frameworks for Emacs.
@@ -193,7 +281,8 @@ Emacs 24 project has using *elr* in "automated tests".
 
 But now let's dive into a test. The *emacs-dbgr* project supports
 quite a a few debuggers and programming languages. In order to do
-that, we need to be able to position information from the debuggers and
+that, we need to be able to position information from the debuggers
+and
 and programming languages. There are tables of regular expressions in
 support of this. And recall [jwz's
 dictum](http://regex.info/blog/2006-09-15/247): 
@@ -201,7 +290,11 @@ dictum](http://regex.info/blog/2006-09-15/247):
 > Some people, when confronted with a problem, think “I know, I'll use
 regular expressions.”   Now they have two problems. 
 
-In my situation, it is hard for me to imagine using anything *but* some sort of regular expressions. And the unit tests using regular expressions manageable. I'll use the test program which tests `gdb` regular expressions. (I use `gdb` since that is probably the most familiar debugger of any that I
+In my situation, it is hard for me to imagine using anything *but*
+some sort of regular expressions. And the unit tests using regular
+expressions manageable. I'll use the test program which tests `gdb`
+regular expressions. (I use `gdb` since that is probably the most
+familiar debugger of any that I
 support.)
 
 At the top of the file I have this: 
@@ -212,10 +305,14 @@ At the top of the file I have this:
     (load-file "../dbgr/debugger/gdb/init.el")
 ```
 
-The first line with `require` pulls down my test code. Notice that the second line uses a "load-file". And also notice I specify the source code file rather than give Emacs a choice as to whether to use the
+The first line with `require` pulls down my test code. Notice that the
+second line uses a "load-file". And also notice I specify the source
+code file rather than give Emacs a choice as to whether to use the
 compiled version or not. Here, I *always* want to use the source code. 
 
-I could use `load-relative` that I mentioned previously. Instead I am using the Emacs primitive which has a restriction that the test has to be run from the *test* directory. For testing, that's an okay
+I could use `load-relative` that I mentioned previously. Instead I am
+using the Emacs primitive which has a restriction that the test has to
+be run from the *test* directory. For testing, that's an okay
 limitation. For general development generally I want to do better.
 
 Next comes: 
@@ -240,20 +337,33 @@ eval-current-buffer`.  And when I run this I get:
     Running specs tagged "regexp-gdb": .... 0 problems in 4
     specifications using 18 assertions. (0 seconds)
 
-*elr* has slightly slicker looking output for an interactive run. But for my purposes, the above is fine. But what happens when there's a failure? Ok. Let's introduce one to see.
+*elr* has slightly slicker looking output for an interactive run. But
+for my purposes, the above is fine. But what happens when there's a
+failure? Ok. Let's introduce one to see.
 
 I remove the "g" in "beg" in the `../dbgr/debugger/gdb/init.el` and
 let's run again. I get: 
 
     Running specs tagged "regexp-gdb": F 1 problem in 1 specification
-    using 1 assertions. (0 seconds) Context: traceback location matching    
+    using 1 assertions. (0 seconds) Context: traceback location
+matching    
     Specification: basic location
 
-So I am told that the problem lies in "basic location". So now what I want to show is how easy it is for me to smoke down the problem. Basically I just eval lines in the file. The `load-file` statements are optional as are the setting of globals: *dbg-name*, *loc-pat* *dbgr*, and *text*. So look down for "basic-location" and when I eval `(loc-match text)` I get `nil` back. If this isn't enough and I want to debug into *loc-match()* I can do that. I'll have to copy *loc-match* to `M-x edebug-defun` it. 
+So I am told that the problem lies in "basic location". So now what I
+want to show is how easy it is for me to smoke down the problem.
+Basically I just eval lines in the file. The `load-file` statements
+are optional as are the setting of globals: *dbg-name*, *loc-pat*
+*dbgr*, and *text*. So look down for "basic-location" and when I eval
+`(loc-match text)` I get `nil` back. If this isn't enough and I want
+to debug into *loc-match()* I can do that. I'll have to copy
+*loc-match* to `M-x edebug-defun` it. 
   
 ###Running tests in batch###
 
-To run all the tests I have them strung together in a GNU Makefile. I wrote version of GNU Make that adds a `--tasks` option which shows you what the "interesting" targets are. (If you are familiar with Ruby's "rake", it has a similar flag). Let me run that to find the target. 
+To run all the tests I have them strung together in a GNU Makefile. I
+wrote version of GNU Make that adds a `--tasks` option which shows you
+what the "interesting" targets are. (If you are familiar with Ruby's
+"rake", it has a similar flag). Let me run that to find the target. 
 
     M-x `compile`
     remake --tasks 
@@ -267,7 +377,8 @@ To run all the tests I have them strung together in a GNU Makefile. I wrote vers
     check-short	# Run all tests without bloated output
     ...
 
-I'll run this via GNU Make `make --check-short`, and I get output like this:
+I'll run this via GNU Make `make --check-short`, and I get output like
+this:
 
     make check-short
     make check 2>&1  | ruby make-check-filter.rb
@@ -294,6 +405,7 @@ I'll run this via GNU Make `make --check-short`, and I get output like this:
     0 problems in 3 specifications using 3 assertions. (0 seconds)
     Running specs tagged "dbgr-buf-cmd":
 
-The number of dots just gives a running count of the number of specifications.
+The number of dots just gives a running count of the number of
+specifications.
 
 I think I'll stop here and take questions or comments. 
