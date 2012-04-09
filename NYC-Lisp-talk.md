@@ -124,7 +124,7 @@ This is an incompressible jumble of stuff most of it I don't have a
 clue about; if someone pressed me as to whether it represented what I
 want, I'd have to give an opinion based on empiric use. 
 
-Given the complexity of `load-path`, it is fragile and insecure. I have to hope that name spaces are distinct. _[See `match-possible-signs` inside `calc-arith.el`]_
+Given the complexity of `load-path`, it is fragile and insecure. I have to hope that name spaces are distinct. _[See `match-possible-signs` inside `calc-arith.el`]_ An Emacs exploit might be to inject a directory into `load-path`; if put far enough down in the string you might not even see it printed when you eval `load-path`. The default setting in Emacs stops showing you a string after so many characters. 
 
 But also judge this in light of my requirement that I want to be able
 to run a development version while there may be an installed version
