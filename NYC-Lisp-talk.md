@@ -4,7 +4,7 @@
 
 Hi -- 
 
-Thanks for coming, and thanks to Heow for inviting me. 
+Thanks for coming, and thanks to Heow for inviting me and Brian for offering this wonderful space. 
 
 I generally don't give talks, but when I do it is generally on
 something important to me. Here, this talk is a very personal opinion
