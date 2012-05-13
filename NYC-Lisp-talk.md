@@ -11,6 +11,8 @@ something important to me. Here, this talk is a very personal opinion
 on Software development that I have come to use in Emacs Lisp, which
 has made making large programs tractable for me. 
 
+The name "Large-scale Software Development" may sound ominous. Don't let it put you off. It isn't all that difficult. What I hope to show  is that really it's about writing little pieces and having a lego-like way to build them up (or "scale" them) to something large.
+
 Feel free to stop me along the way to offer differing views, tools or
 thoughts. I wasn't planning on discussing much of the internals or
 even user-interface of large program I am using as an example. But at
@@ -190,7 +192,7 @@ I looked around for test frameworks for Emacs.
 http://www.emacswiki.org/emacs/UnitTesting has a list of them.
 
 The first one I used is called
-[elk-test](http://nschum.ed/src/emacs/elk-test/). Then I found
+[elk-test](http://www.emacswiki.org/emacs/ErtTestLibrary). Then I found
 necromancy's test-unit which he apparently doesn't work on, and
 pointed me to [elr ](http://www.emacswiki.org/emacs/ErtTestLibrary)
 which is now developed as part of Emacs. 
@@ -207,7 +209,7 @@ testing works with [my modifications to necromancy's unit
 test](http://github.com/rocky/emacs-test-unit).
 
 I currently have 39 tests files for this one project which is pretty
-small for my goal, given that there are about 90 emacs lisp
+small for my goal, given that there are about 90 Emacs Lisp
 files. However I still have more automated test files than the entire
 Emacs 24 project has using *elr* in "automated tests".
 
