@@ -2,5 +2,6 @@ Welcome to the emacs-load-relative wiki!
 
 Not much here yet...
 
-* [[How to Insert Demo Code into an Emacs Lisp Module]]
 * [[How to Install]]
+* [[NYC Lisp talk]]
+* [[How to Insert Demo Code into an Emacs Lisp Module]]
