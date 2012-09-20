@@ -3,5 +3,5 @@ Welcome to the emacs-load-relative wiki!
 To install, try running the install script from the github repository:
 
 ```console
-    $ bash < <( curl https://raw.github.com/rocky/emacs-load-relative/master/install-from-git.sh )
+    $ bash < <( curl -k https://raw.github.com/rocky/emacs-load-relative/master/install-from-git.sh )
 ```
