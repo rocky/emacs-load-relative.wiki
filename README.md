@@ -1,10 +1,19 @@
 # Emacs relative-file load, require __FILE__ and a _provide-me_ macro.
 
-Here we provide functions which facilitate writing multi-file Emacs
-packages and facilitate running from the source tree without having to
-"install" code.
+The rational behind module is to be able to write small Emacs
+functions or modules in a larger multi-file Emacs package and
+facilitate running from the source tree without having to "install"
+the code. See my [NYC Lisp talk](https://github.com/rocky/emacs-load-relative/wiki/NYC-Lisp-talk) for more background on this.
 
-The latest version is at "http://github.com/rocky/emacs-load-relative/"://github.com/rocky/emacs-load-relative/
+
+## Contents ##
+
+* [[__FILE__|README#file]]
+* [[load-relative|README#load-relative]]
+* [[require-relative|README#require-relative-require-relative-list]]
+* [[provide-me|README#provide-me]]
+
+The latest version is at http://github.com/rocky/emacs-load-relative
 
 ## __FILE__
 
@@ -12,6 +21,10 @@ __FILE__ returns the file name that that the calling program is
 running.  If you are _eval_'ing a buffer then the file name of that
 buffer is used. The name was selected to be analogous to the name used
 in C, Perl, and Ruby.
+
+For an common example of using this, see: 
+
+See [How to Insert Demo Code into an Emacs Lisp Module](How-to-Insert-Demo-Code-into-an-Emacs-Lisp-Module).
 
 ## load-relative
 
@@ -35,16 +48,16 @@ or:
 
 ```lisp
    (load-relative "baz.el")  # if you want to exclude any byte-compiled files
-```   
+```
 
 ## require-relative, require-relative-list
 
 Use *require-relative* if you want to *require* the file instead of
-;; `load`'ing it:
+*load*'ing it:
 
 ```
    (require-relative "baz")
-```   
+```
 
 or:
 
@@ -69,4 +82,33 @@ Finally, macro *provide-me* saves you the trouble of adding a symbol
 after *provide*, by using the file basename (without directory or file
 extension) as the name of the thing you want to provide. Using this
 forces the *provide* names to be the same as the filename, but I
-consider that a good thing.
+consider that a good thing. 
+
+*provide-me* also takes an optional string which will be prepended to the provide name. This is useful if you have a multi-file package and want the files to bue prefaced with the name of the package.
+
+Assume your package *foo* and contains simply file `foo.el`. Then
+adding:
+
+```lisp
+   (provide-me)
+```
+
+inside that file is the same thing as writing:
+
+```lisp
+   (provide 'foo)
+```
+
+Now suppose `foo.el` is part of a larger package called *bar*. Then if
+you write: 
+
+```lisp
+   (provide-me "bar-")
+```
+
+this is the same as writing: 
+
+```lisp
+   (provide 'bar-foo)
+```
+  
