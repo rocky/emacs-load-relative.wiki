@@ -127,7 +127,7 @@ true for modules in Ruby greater than 1.9 and greater. There is
 something called `require` and `require_relative` which works like the
 two kinds of `#includes` above.
 
-<a name="evil-load-path/>
+<a name="evil-load-path"/>
 ###`load-path` is Evil###
 
 In Emacs Lisp, the thing like INCLUDE for C or $LOAD_PATH in Ruby is
@@ -309,7 +309,7 @@ are optional as are the setting of globals: *dbg-name*, *loc-pat*
 to debug into *loc-match()* I can do that. I'll have to copy
 *loc-match* to `M-x edebug-defun` it.
 
-<a name="batch-test/>
+<a name="batch-test"/>
 ###Running Tests in Batch###
 
 To run all the tests I have them strung together in a GNU Makefile. I
