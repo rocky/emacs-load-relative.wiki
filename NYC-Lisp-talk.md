@@ -223,7 +223,7 @@ tests.
 <a name="test-unit"/>
 ###Emacs `test-unit`###
 
-_Note: this module has been superseded by [`test-simple`](http://github.com/rocky/emacs-test-simple_
+_Note: this module has been superseded by [`test-simple`](http://github.com/rocky/emacs-test-simple)_
 
 However for this talk lemme stick with what I know best to show how
 testing works with [my modifications to necromancy's unit
