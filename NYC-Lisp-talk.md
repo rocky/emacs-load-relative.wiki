@@ -34,8 +34,8 @@ Rails". A framework is a little bit like a religion: it makes some
 things easy to do if you go along with it. (And conversely if you
 don't, you can take a lot of flack for not doing so--ask Galileo.)
 
-One of the tenents in Ruby on Rails is a rigorous approach to testing.
-I will go over how I do this in Emacs Lisp. Also imporant to me is
+One of the tenants in Ruby on Rails is a rigorous approach to testing.
+I will go over how I do this in Emacs Lisp. Also important to me is
 building large programs from littler modular smaller ones.
 
 The overall plan is to show a little demo of a large piece of software
@@ -223,7 +223,7 @@ tests.
 <a name="test-unit"/>
 ###Emacs `test-unit`###
 
-**Note: this module has been superceded by [`test-simple`](http://github.com/rocky/emacs-test-simple) **
+**Note: this module has been superseded by [`test-simple`](http://github.com/rocky/emacs-test-simple) **
 
 However for this talk lemme stick with what I know best to show how
 testing works with [my modifications to necromancy's unit
