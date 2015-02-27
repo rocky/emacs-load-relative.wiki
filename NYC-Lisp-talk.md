@@ -72,7 +72,7 @@ interested in.
 I want to be able to run out of the "development" code with little
 overhead.
 1. I need to be able to test each module in isolation. Test modules
-are still modules, so see 0..3 above. _Implications:_
+are still modules, so see 1..4 above. _Implications:_
   * Because there are many files there are many tests
   * Tests need to be able to be run interactively and also as a suite
 in batch
